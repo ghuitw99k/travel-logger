@@ -1,0 +1,15 @@
+{
+  "app_name": "Travel Logger",
+  "version": "1.0.0",
+  "upload": {
+    "max_file_size_mb": 16,
+    "allowed_extensions": ["jpg", "jpeg", "png", "gif", "webp"]
+  },
+  "map": {
+    "default_center": {
+      "lat": 25.033,
+      "lng": 121.565
+    },
+    "default_zoom": 13
+  }
+}

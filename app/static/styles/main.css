@@ -1,0 +1,110 @@
+/**
+ * 主要樣式檔案 (Main Stylesheet)
+ * 遵循 ITCSS 層級結構載入
+ */
+
+/* Settings - 變數配置 */
+@import 'settings/_variables.css';
+
+/* Components - UI 組件 */
+@import 'components/_cards.css';
+
+/**
+ * Global Styles - 全域樣式
+ */
+
+body {
+  background: linear-gradient(
+    135deg,
+    var(--bg-primary) 0%,
+    var(--mist-light) 50%,
+    var(--bg-secondary) 100%
+  );
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 霧氣疊層效果 Mist Overlay */
+.mist-overlay {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 240, 232, 0.4) 0%,
+    transparent 70%
+  );
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/**
+ * 按鈕樣式覆寫 (Button Style Overrides)
+ */
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--forest-primary), var(--forest-medium));
+  border: none;
+  color: var(--mist-light);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--forest-medium), var(--accent-fern));
+  box-shadow: 0 4px 15px rgba(45, 74, 45, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+  border-color: var(--accent-moss);
+  color: var(--forest-primary);
+}
+
+.btn-outline-primary:hover {
+  background: var(--accent-moss);
+  color: white;
+}
+
+/**
+ * 輸入框樣式 (Input Styles)
+ */
+
+input,
+textarea,
+select {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent-moss);
+  box-shadow: 0 0 0 3px rgba(90, 125, 90, 0.2);
+  outline: none;
+}
+
+/**
+ * 導覽列樣式 (Navbar Styles)
+ */
+
+.navbar {
+  background: rgba(45, 74, 45, 0.95) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(45, 74, 45, 0.2);
+}
+
+/**
+ * 頁尾樣式 (Footer Styles)
+ */
+
+footer {
+  background: rgba(45, 74, 45, 0.05);
+  border-top: 1px solid var(--border-light);
+  margin-top: var(--spacing-xl);
+}

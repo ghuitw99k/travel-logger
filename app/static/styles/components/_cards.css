@@ -1,0 +1,55 @@
+/**
+ * 卡片組件樣式 (Card Component Styles)
+ * 使用 BEM 命名法：card__element--modifier
+ */
+
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-mist);
+  padding: var(--spacing-lg);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(45, 74, 45, 0.15);
+}
+
+.card__title {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+}
+
+.card__body {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.card__footer {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-light);
+}
+
+/* 卡片變體 Modifiers */
+.card--trip {
+  background: linear-gradient(135deg, var(--mist-light), var(--bg-card));
+}
+
+.card--place {
+  border-left: 4px solid var(--accent-moss);
+}
+
+.card--photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card--diary {
+  background: var(--mist-soft);
+}

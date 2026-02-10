@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}旅遊日記{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>旅遊日記 - {{ trip.name }}</h1>
+    <a href="{{ url_for('diaries.new', trip_id=trip.id) }}" class="btn btn-primary">+ 寫日記</a>
+</div>
+
+{% if diaries %}
+{% for diary in diaries %}
+<div class="card mb-3">
+    <div class="card-header">
+        <h5 class="mb-0">{{ diary.title or '無標題' }}</h5>
+        <small class="text-muted">📅 {{ diary.date.strftime('%Y/%m/%d') }}</small>
+    </div>
+    <div class="card-body">
+        <p class="card-text" style="white-space: pre-wrap;">{{ diary.content }}</p>
+    </div>
+    <div class="card-footer bg-white">
+        <a href="{{ url_for('diaries.edit', id=diary.id) }}" class="btn btn-sm btn-outline-primary">編輯</a>
+        <form action="{{ url_for('diaries.delete', id=diary.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('確定要刪除嗎？');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">刪除</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="alert alert-info">
+    還沒有日記記錄。<a href="{{ url_for('diaries.new', trip_id=trip.id) }}">開始寫日記</a>
+</div>
+{% endif %}
+
+<div class="mt-3">
+    <a href="{{ url_for('trips.detail', id=trip.id) }}" class="btn btn-secondary">返回旅程</a>
+</div>
+{% endblock %}

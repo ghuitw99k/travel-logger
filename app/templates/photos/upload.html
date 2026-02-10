@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}上傳照片{% endblock %}
+
+{% block content %}
+<h1>上傳照片 - {{ trip.name }}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="photos" class="form-label">選擇照片 *</label>
+                <input type="file" class="form-control" id="photos" name="photos" multiple accept="image/*" required>
+                <small class="text-muted">可以一次選擇多張照片</small>
+            </div>
+
+            <div class="mb-3">
+                <label for="place_id" class="form-label">關聯景點（選填）</label>
+                <select class="form-select" id="place_id" name="place_id">
+                    <option value="">不關聯景點</option>
+                    {% for place in places %}
+                    <option value="{{ place.id }}">{{ place.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="caption" class="form-label">圖片說明</label>
+                <textarea class="form-control" id="caption" name="caption" rows="2" placeholder="為這批照片加上說明..."></textarea>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{{ url_for('trips.detail', id=trip.id) }}" class="btn btn-secondary">取消</a>
+                <button type="submit" class="btn btn-primary">上傳</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

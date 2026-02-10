@@ -1,0 +1,42 @@
+[project]
+name = "travel-logger"
+version = "1.0.0"
+description = "旅遊記錄系統 - Travel Logger Application"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "OpenClaw AI"}
+]
+
+dependencies = [
+    "Flask==3.0.0",
+    "Flask-SQLAlchemy==3.1.1",
+    "Flask-Migrate==4.0.5",
+    "psycopg2-binary==2.9.9",
+    "python-dotenv==1.0.0",
+    "Pillow==10.1.0",
+    "exifread==3.0.0",
+    "WTForms==3.1.1",
+    "Flask-WTF==1.2.1",
+    "loguru==0.7.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=23.0",
+    "flake8>=6.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.flake8]
+max-line-length = 100
+extend-ignore = "E203,W503"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}{{ trip.name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>{{ trip.name }}</h1>
+    <div>
+        <a href="{{ url_for('trips.edit', id=trip.id) }}" class="btn btn-outline-primary">編輯</a>
+        <form action="{{ url_for('trips.delete', id=trip.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('確定要刪除這個旅程嗎？');">
+            <button type="submit" class="btn btn-outline-danger">刪除</button>
+        </form>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h5>基本資訊</h5>
+                <p>📅 <strong>日期：</strong>{{ trip.start_date.strftime('%Y/%m/%d') }} - {{ trip.end_date.strftime('%Y/%m/%d') }} ({{ trip.duration_days }} 天)</p>
+                <p>📍 <strong>目的地：</strong>{{ trip.destination or '未設定' }}</p>
+                <p>💰 <strong>總花費：</strong>${{ trip.total_expenses }}</p>
+                {% if trip.description %}
+                <p><strong>描述：</strong>{{ trip.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>統計</h5>
+                <p>🏞️ {{ trip.places.count() }} 個景點</p>
+                <p>📸 {{ trip.photos.count() }} 張照片</p>
+                <p>📝 {{ trip.diaries.count() }} 篇日記</p>
+                <p>💸 {{ trip.expenses.count() }} 筆花費</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 地圖 -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">🗺️ 旅程地圖</h5>
+    </div>
+    <div class="card-body">
+        <div id="map" style="height: 400px;"></div>
+    </div>
+</div>
+
+<!-- 快速功能 -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <a href="{{ url_for('places.new', trip_id=trip.id) }}" class="btn btn-outline-primary w-100">+ 新增景點</a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('photos.upload', trip_id=trip.id) }}" class="btn btn-outline-primary w-100">+ 上傳照片</a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('diaries.new', trip_id=trip.id) }}" class="btn btn-outline-primary w-100">+ 寫日記</a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('expenses.new', trip_id=trip.id) }}" class="btn btn-outline-primary w-100">+ 記帳</a>
+    </div>
+</div>
+
+<!-- 景點列表 -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">🏞️ 景點列表</h5>
+    </div>
+    <div class="card-body">
+        {% if places %}
+        <div class="list-group">
+            {% for place in places %}
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1">{{ place.name }}</h6>
+                        <small class="text-muted">
+                            {% if place.category %}🏷️ {{ place.category }} | {% endif %}
+                            {% if place.rating %}⭐ {{ place.rating }}/5 | {% endif %}
+                            {% if place.visit_date %}🕒 {{ place.visit_date.strftime('%Y/%m/%d %H:%M') }}{% endif %}
+                        </small>
+                        {% if place.notes %}
+                        <p class="mb-1 mt-2"><small>{{ place.notes }}</small></p>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <a href="{{ url_for('places.edit', id=place.id) }}" class="btn btn-sm btn-outline-secondary">編輯</a>
+                        <form action="{{ url_for('places.delete', id=place.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('確定要刪除嗎？');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">刪除</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted">還沒有景點記錄</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 更多功能 -->
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header">📸 照片相簿</div>
+            <div class="card-body text-center">
+                <a href="{{ url_for('photos.gallery', trip_id=trip.id) }}" class="btn btn-primary">查看相簿 ({{ trip.photos.count() }})</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header">📝 旅遊日記</div>
+            <div class="card-body text-center">
+                <a href="{{ url_for('diaries.list', trip_id=trip.id) }}" class="btn btn-primary">查看日記 ({{ trip.diaries.count() }})</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header">💰 花費紀錄</div>
+            <div class="card-body text-center">
+                <a href="{{ url_for('expenses.list', trip_id=trip.id) }}" class="btn btn-primary">查看花費 ({{ trip.expenses.count() }})</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script>
+    // 初始化地圖
+    initMap({{ trip.id }});
+</script>
+{% endblock %}

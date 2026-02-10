@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{% if trip %}編輯旅程{% else %}新增旅程{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if trip %}編輯旅程{% else %}新增旅程{% endif %}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="name" class="form-label">旅程名稱 *</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ trip.name if trip else '' }}" required>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="start_date" class="form-label">開始日期 *</label>
+                    <input type="date" class="form-control" id="start_date" name="start_date" value="{{ trip.start_date.strftime('%Y-%m-%d') if trip else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="end_date" class="form-label">結束日期 *</label>
+                    <input type="date" class="form-control" id="end_date" name="end_date" value="{{ trip.end_date.strftime('%Y-%m-%d') if trip else '' }}" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="destination" class="form-label">目的地</label>
+                <input type="text" class="form-control" id="destination" name="destination" value="{{ trip.destination if trip else '' }}" placeholder="例如：台北、日本">
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">描述</label>
+                <textarea class="form-control" id="description" name="description" rows="4" placeholder="旅程的簡短描述...">{{ trip.description if trip else '' }}</textarea>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{{ url_for('trips.list') }}" class="btn btn-secondary">取消</a>
+                <button type="submit" class="btn btn-primary">{% if trip %}更新{% else %}建立{% endif %}</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
